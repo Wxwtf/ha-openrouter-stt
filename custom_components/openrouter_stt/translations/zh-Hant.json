@@ -1,0 +1,93 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "連線至 OpenRouter",
+        "description": "輸入 OpenRouter API 金鑰及 API 基底網址。",
+        "data": {
+          "api_key": "API 金鑰",
+          "base_url": "API 基底網址"
+        },
+        "data_description": {
+          "api_key": "你的 OpenRouter API 金鑰，會儲存在 Home Assistant 本機。",
+          "base_url": "OpenRouter 相容的 API 基底網址。"
+        }
+      },
+      "configure": {
+        "title": "語音轉文字設定",
+        "description": "選擇模型及轉錄選項。廣東話或混合語言語音建議使用自動偵測。",
+        "data": {
+          "model": "轉錄模型",
+          "language_mode": "語言模式",
+          "custom_language": "自訂語言",
+          "prompt": "提示詞背景",
+          "temperature": "Temperature",
+          "zdr": "零資料保留路由",
+          "timeout": "請求逾時"
+        },
+        "data_description": {
+          "model": "選擇找到的轉錄模型，或輸入模型 ID。",
+          "language_mode": "自動模式會讓模型偵測語音；ISO 639-1 會將 Home Assistant 語言標籤轉換為主要語言代碼。",
+          "custom_language": "選擇自訂模式時傳送的語言提示，例如 yue。",
+          "prompt": "選填的詞彙和背景提示，例如智能家居裝置名稱。",
+          "temperature": "控制轉錄隨機程度，建議設為零。",
+          "zdr": "要求 OpenRouter 使用零資料保留供應商處理此請求。",
+          "timeout": "等待轉錄回應的最長時間。"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "API 金鑰遭拒，請檢查金鑰後重試。",
+      "cannot_connect": "無法連線至 OpenRouter，請檢查基底網址及網絡。",
+      "unknown": "發生未預期的錯誤。"
+    },
+    "selector": {
+      "language_mode": {
+        "options": {
+          "auto": "自動（建議用於廣東話／混合語言）",
+          "iso_639_1": "ISO 639-1 語言代碼",
+          "custom": "自訂語言代碼"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "語音轉文字設定",
+        "description": "模型選項會從 OpenRouter 更新。若無法連線，仍可使用目前或預設模型。",
+        "data": {
+          "model": "轉錄模型",
+          "language_mode": "語言模式",
+          "custom_language": "自訂語言",
+          "prompt": "提示詞背景",
+          "temperature": "Temperature",
+          "zdr": "零資料保留路由",
+          "timeout": "請求逾時"
+        },
+        "data_description": {
+          "model": "選擇找到的轉錄模型，或輸入模型 ID。",
+          "language_mode": "自動模式會讓模型偵測語音；ISO 639-1 會將 Home Assistant 語言標籤轉換為主要語言代碼。",
+          "custom_language": "選擇自訂模式時傳送的語言提示，例如 yue。",
+          "prompt": "選填的詞彙和背景提示，例如智能家居裝置名稱。",
+          "temperature": "控制轉錄隨機程度，建議設為零。",
+          "zdr": "要求 OpenRouter 使用零資料保留供應商處理此請求。",
+          "timeout": "等待轉錄回應的最長時間。"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "無法更新模型；目前或預設模型仍可使用。",
+      "unknown": "更新模型時發生未預期的錯誤。"
+    },
+    "selector": {
+      "language_mode": {
+        "options": {
+          "auto": "自動（建議用於廣東話／混合語言）",
+          "iso_639_1": "ISO 639-1 語言代碼",
+          "custom": "自訂語言代碼"
+        }
+      }
+    }
+  }
+}

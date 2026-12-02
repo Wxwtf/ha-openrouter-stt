@@ -1,0 +1,93 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to OpenRouter",
+        "description": "Enter an OpenRouter API key and the API base URL.",
+        "data": {
+          "api_key": "API key",
+          "base_url": "API base URL"
+        },
+        "data_description": {
+          "api_key": "Your OpenRouter API key. It is stored locally in Home Assistant.",
+          "base_url": "OpenRouter-compatible API base URL."
+        }
+      },
+      "configure": {
+        "title": "Speech-to-text settings",
+        "description": "Choose the model and transcription options. Auto language detection is recommended for Cantonese and mixed-language speech.",
+        "data": {
+          "model": "Transcription model",
+          "language_mode": "Language mode",
+          "custom_language": "Custom language",
+          "prompt": "Context prompt",
+          "temperature": "Temperature",
+          "zdr": "Zero Data Retention routing",
+          "timeout": "Request timeout"
+        },
+        "data_description": {
+          "model": "Choose a discovered transcription model or enter a model ID.",
+          "language_mode": "Auto lets the model detect speech; ISO 639-1 converts Home Assistant language tags to a primary language code.",
+          "custom_language": "Language hint sent when Custom mode is selected, for example yue.",
+          "prompt": "Optional vocabulary and context hints such as smart home device names.",
+          "temperature": "Controls transcription randomness. Zero is recommended.",
+          "zdr": "Ask OpenRouter to route this request through a Zero Data Retention provider.",
+          "timeout": "Maximum time to wait for a transcription response."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The API key was rejected. Check the key and try again.",
+      "cannot_connect": "Could not connect to OpenRouter. Check the base URL and network.",
+      "unknown": "An unexpected error occurred."
+    },
+    "selector": {
+      "language_mode": {
+        "options": {
+          "auto": "Auto (recommended for Cantonese / mixed-language)",
+          "iso_639_1": "ISO 639-1 language code",
+          "custom": "Custom language code"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Speech-to-text settings",
+        "description": "Model choices are refreshed from OpenRouter. The current model remains available if OpenRouter cannot be reached.",
+        "data": {
+          "model": "Transcription model",
+          "language_mode": "Language mode",
+          "custom_language": "Custom language",
+          "prompt": "Context prompt",
+          "temperature": "Temperature",
+          "zdr": "Zero Data Retention routing",
+          "timeout": "Request timeout"
+        },
+        "data_description": {
+          "model": "Choose a discovered transcription model or enter a model ID.",
+          "language_mode": "Auto lets the model detect speech; ISO 639-1 converts Home Assistant language tags to a primary language code.",
+          "custom_language": "Language hint sent when Custom mode is selected, for example yue.",
+          "prompt": "Optional vocabulary and context hints such as smart home device names.",
+          "temperature": "Controls transcription randomness. Zero is recommended.",
+          "zdr": "Ask OpenRouter to route this request through a Zero Data Retention provider.",
+          "timeout": "Maximum time to wait for a transcription response."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not refresh models. The current/default model is still available.",
+      "unknown": "An unexpected error occurred while refreshing models."
+    },
+    "selector": {
+      "language_mode": {
+        "options": {
+          "auto": "Auto (recommended for Cantonese / mixed-language)",
+          "iso_639_1": "ISO 639-1 language code",
+          "custom": "Custom language code"
+        }
+      }
+    }
+  }
+}

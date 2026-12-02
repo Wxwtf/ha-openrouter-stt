@@ -1,0 +1,11 @@
+{
+  "domain": "openrouter_stt",
+  "name": "OpenRouter STT",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": ["stt"],
+  "documentation": "https://openrouter.ai/docs/api/reference/audio-transcriptions",
+  "iot_class": "cloud_polling",
+  "requirements": [],
+  "version": "0.1.0"
+}
